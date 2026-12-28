@@ -3,30 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Pro App</title>
-  <style>body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
-.box { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.08); }
-button { background: #0284c7; color: #ffffff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; }</style>
+  <title>App Builder Pro</title>
   <link rel="manifest" href="./manifest.json" />
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
-    }
-  </script>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding-bottom: 72px; }
+    header { background: #1e293b; padding: 14px 16px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 16px; font-weight: 700; }
+    .badge { background: #0284c7; color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+    main { padding: 14px; max-width: 720px; margin: 0 auto; }
+    .panel { display: none; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; }
+    .panel.active { display: block; }
+    h2 { font-size: 15px; margin-bottom: 10px; color: #38bdf8; }
+    label { display: block; font-size: 12px; color: #cbd5e1; margin: 8px 0 4px; }
+    input, select, textarea { width: 100%; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 9px 10px; font-size: 14px; }
+    textarea { min-height: 90px; font-family: monospace; font-size: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button { background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button.sec { background: #334155; }
+    button.ok { background: #16a34a; }
+    button.danger { background: #dc2626; }
+    .item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .item small { color: #94a3b8; display: block; }
+    .status { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; font-size: 12px; color: #cbd5e1; word-break: break-word; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: grid; grid-template-columns: repeat(4, 1fr); }
+    nav button { background: transparent; color: #94a3b8; border-radius: 0; padding: 12px 4px; font-size: 12px; }
+    nav button.active { color: #38bdf8; border-top: 2px solid #38bdf8; }
+  </style>
 </head>
 <body>
-<main class="box">
-  <h1>Hello Builder Pro</h1>
-  <p id="msg">Tap the button to test live state.</p>
-  <button id="tapBtn">Count: 0</button>
-</main>
-<script>let count = 0;
-const btn = document.getElementById("tapBtn");
-const msg = document.getElementById("msg");
-btn.addEventListener("click", () => {
-  count += 1;
-  btn.textContent = "Count: " + count;
-  msg.textContent = "Updated " + count + " time(s).";
-});</script>
+  <header>
+    <h1 id="headerTitle">App Builder Pro</h1>
+    <span class="badge">PWA Ready</span>
+  </header>
+
+  <main>
+    <section id="tab-builder" class="panel active">
+      <h2>App Settings &amp; Screens</h2>
+      <label for="appName">App Name</label>
+      <input id="appName" value="My Pro App" />
+      <label for="screenTitle">New Screen / Button Label</label>
+      <input id="screenTitle" placeholder="Halimbawa: Home, Profile, Orders" />
+      <div class="row">
+        <button id="saveAppBtn" class="ok">Save App</button>
+        <button id="addScreenBtn">Add Screen</button>
+        <button id="exportHtmlBtn" class="sec">Export HTML</button>
+      </div>
+      <div id="screenList"></div>
+      <div id="builderStatus" class="status">Ready. Saved locally in browser.</div>
+    </section>
+
+    <section id="tab-perms" class="panel">
+      <h2>Device Permissions Test</h2>
+      <div class="row">
+        <button id="permGeoBtn">Location</button>
+        <button id="permCamBtn">Camera</button>
+        <button id="permMicBtn">Microphone</button>
+        <button id="permNotifBtn">Notifications</button>
+      </div>
+      <div id="permStatus" class="status">Pumili ng permission button para i-test sa Chrome.</div>
+    </section>
+
+    <section id="tab-crud" class="panel">
+      <h2>Local CRUD Data</h2>
+      <label for="recordTitle">Item Title</label>
+      <input id="recordTitle" placeholder="Pangalan ng record" />
+      <label for="recordNote">Details</label>
+      <input id="recordNote" placeholder="Maikling detalye" />
+      <div class="row">
+        <button id="addRecordBtn" class="ok">Add Record</button>
+        <button id="clearRecordsBtn" class="danger">Clear All</button>
+      </div>
+      <div id="recordList"></div>
+    </section>
+
+    <section id="tab-api" class="panel">
+      <h2>REST API Tester</h2>
+      <label for="apiMethod">Method</label>
+      <select id="apiMethod">
+        <option value="GET">GET</option>
+        <option value="POST">POST</option>
+      </select>
+      <label for="apiUrl">Endpoint URL</label>
+      <input id="apiUrl" value="https://typicode.com" />
+      <label for="apiBody">JSON Body (for POST)</label>
+      <textarea id="apiBody">{"title":"Test","completed":false}</textarea>
+      <div class="row">
+        <button id="sendApiBtn">Send Request</button>
+      </div>
+      <pre id="apiOutput" class="status">Lalabas dito ang sagot ng API.</pre>
+    </section>
+  </main>
+
+  <nav>
+    <button class="tab-btn active" data-target="tab-builder">Builder</button>
+    <button class="tab-btn" data-target="tab-perms">Perms</button>
+    <button class="tab-btn" data-target="tab-crud">CRUD</button>
+    <button class="tab-btn" data-target="tab-api">API</button>
+  </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const storeKey = "pro_app_builder_v1";
+    const state = JSON.parse(localStorage.getItem(storeKey) || "null") || {
+      appName: "My Pro App",
+      screens: ["Home", "Settings"],
+      records: []
+    };
+
+    const saveState = () => localStorage.setItem(storeKey, JSON.stringify(state));
+    const byId = (id) => document.getElementById(id);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        byId(btn.dataset.target).classList.add("active");
+      });
+    });
+
+    function renderScreens() {
+      byId("headerTitle").textContent = state.appName;
+      byId("appName").value = state.appName;
+      const list = byId("screenList");
+      list.innerHTML = "";
+      state.screens.forEach((name, idx) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const span = document.createElement("span");
+        span.textContent = name;
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "Remove";
+        del.addEventListener("click", () => {
+          state.screens.splice(idx, 1);
+          saveState();
+          renderScreens();
+        });
+        div.append(span, del);
+        list.appendChild(div);
+      });
+    }
+
+    function renderRecords() {
+      const list = byId("recordList");
+      list.innerHTML = "";
+      state.records.forEach((rec, idx) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const info = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = rec.title;
+        const small = document.createElement("small");
+        small.textContent = rec.note || "No details";
+        info.append(strong, small);
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "Delete";
+        del.addEventListener("click", () => {
+          state.records.splice(idx, 1);
+          saveState();
+          renderRecords();
+        });
+        div.append(info, del);
+        list.appendChild(div);
+      });
+    }
+
+    byId("saveAppBtn").addEventListener("click", () => {
+      state.appName = byId("appName").value.trim() || "My Pro App";
+      saveState();
+      renderScreens();
+      byId("builderStatus").textContent = "Saved: " + state.appName;
+    });
+
+    byId("addScreenBtn").addEventListener("click", () => {
+      const val = byId("screenTitle").value.trim();
+      if (!val) return;
+      state.screens.push(val);
+      byId("screenTitle").value = "";
+      saveState();
+      renderScreens();
+      byId("builderStatus").textContent = "Added screen: " + val;
+    });
+
+    byId("exportHtmlBtn").addEventListener("click", () => {
+      const buttons = state.screens.map((s) => `<button onclick="alert('${s.replace(/'/g, "")}')">${s}</button>`).join(" ");
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${state.appName}</title></head><body><h1>${state.appName}</h1>${buttons}<script>console.log("Loaded");<\/script></body></html>`;
+      const blob = new Blob([html], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "exported-app.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      byId("builderStatus").textContent = "Downloaded exported-app.html";
+    });
+
+    byId("permGeoBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return (byId("permStatus").textContent = "Geolocation not supported.");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => (byId("permStatus").textContent = `Location OK: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
+        (err) => (byId("permStatus").textContent = "Location denied/error: " + err.message)
+      );
+    });
+
+    async function testMedia(constraints, label) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        stream.getTracks().forEach((t) => t.stop());
+        byId("permStatus").textContent = label + " permission granted.";
+      } catch (err) {
+        byId("permStatus").textContent = label + " denied/error: " + err.message;
+      }
+    }
+
+    byId("permCamBtn").addEventListener("click", () => testMedia({ video: true }, "Camera"));
+    byId("permMicBtn").addEventListener("click", () => testMedia({ audio: true }, "Microphone"));
+
+    byId("permNotifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return (byId("permStatus").textContent = "Notifications not supported.");
+      const res = await Notification.requestPermission();
+      byId("permStatus").textContent = "Notification permission: " + res;
+    });
+
+    byId("addRecordBtn").addEventListener("click", () => {
+      const title = byId("recordTitle").value.trim();
+      if (!title) return;
+      state.records.push({ title, note: byId("recordNote").value.trim() });
+      byId("recordTitle").value = "";
+      byId("recordNote").value = "";
+      saveState();
+      renderRecords();
+    });
+
+    byId("clearRecordsBtn").addEventListener("click", () => {
+      state.records = [];
+      saveState();
+      renderRecords();
+    });
+
+    byId("sendApiBtn").addEventListener("click", async () => {
+      const method = byId("apiMethod").value;
+      const url = byId("apiUrl").value.trim();
+      byId("apiOutput").textContent = "Loading...";
+      try {
+        const opts = { method, headers: { "Content-Type": "application/json" } };
+        if (method === "POST") opts.body = byId("apiBody").value;
+        const res = await fetch(url, opts);
+        const text = await res.text();
+        byId("apiOutput").textContent = `HTTP ${res.status}\n` + text.slice(0, 600);
+      } catch (err) {
+        byId("apiOutput").textContent = "Error: " + err.message;
+      }
+    });
+
+    renderScreens();
+    renderRecords();
+  </script>
 </body>
 </html>
