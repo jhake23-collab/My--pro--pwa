@@ -1,21 +1,21 @@
 {
-  "id": "./index.html",
+  "id": "/My--pro--pwa/",
   "name": "App Maker Pro",
   "short_name": "App Maker",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/My--pro--pwa/index.html",
+  "scope": "/My--pro--pwa/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAAXElEQVR4nO3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4G6WAAAbJ/7mYAAAAASUVORK5CYII=",
+      "src": "/My--pro--pwa/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAApUlEQVR4nO3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg3Q0IAAF1T5eRAAAAAElFTkSuQmCC",
+      "src": "/My--pro--pwa/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
