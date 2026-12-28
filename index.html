@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Pro App</title>
+  <style>body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
+.box { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.08); }
+button { background: #0284c7; color: #ffffff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; }</style>
+  <link rel="manifest" href="./manifest.json" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</head>
+<body>
+<main class="box">
+  <h1>Hello Builder Pro</h1>
+  <p id="msg">Tap the button to test live state.</p>
+  <button id="tapBtn">Count: 0</button>
+</main>
+<script>let count = 0;
+const btn = document.getElementById("tapBtn");
+const msg = document.getElementById("msg");
+btn.addEventListener("click", () => {
+  count += 1;
+  btn.textContent = "Count: " + count;
+  msg.textContent = "Updated " + count + " time(s).";
+});</script>
+</body>
+</html>
